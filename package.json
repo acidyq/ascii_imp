@@ -1,0 +1,27 @@
+{
+  "name": "ascii-art-converter",
+  "version": "1.0.0",
+  "description": "Browser-based photo filter app that converts images into ASCII character art",
+  "main": "ascii-converter.js",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "ascii",
+    "art",
+    "image",
+    "converter",
+    "browser",
+    "canvas",
+    "filter"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IonicaBizau/image-to-ascii"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Imp</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="banner-header">
+            <div class="banner-content">
+                <h1 class="banner-title">ASCII IMP</h1>
+                <p class="banner-subtitle">Summon high-impact ASCII art from any image with precision controls and impish flair.</p>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="upload-section">
+                <input type="file" id="imageInput" accept="image/*">
+                <label for="imageInput" class="upload-button">Browse Files</label>
+                <p class="upload-hint">Drop or browse an image file. Supports PNG, JPG, GIF, WebP.</p>
+            </div>
+
+            <div class="options">
+                <div class="option-group">
+                    <label for="sizePreset">Size Preset:</label>
+                    <select id="sizePreset">
+                        <option value="tiny">Tiny (40 chars wide)</option>
+                        <option value="small">Small (80 chars wide)</option>
+                        <option value="medium" selected>Medium (120 chars wide)</option>
+                        <option value="large">Large (160 chars wide)</option>
+                        <option value="xlarge">X-Large (200 chars wide)</option>
+                        <option value="original">Original Dimensions (1:1 pixels)</option>
+                        <option value="custom">Custom Width</option>
+                    </select>
+                    <small id="dimensionsDisplay">Select an image to see dimensions</small>
+                </div>
+
+                <div class="option-group" id="customWidthGroup" style="display: none;">
+                    <label for="widthSlider">Custom Width: <span id="widthValue">120</span></label>
+                    <input type="range" id="widthSlider" min="20" max="300" value="120">
+                </div>
+
+                <div class="option-group">
+                    <label for="charactersInput">Characters (dark to light):</label>
+                    <input type="text" id="charactersInput" value=" .,:;i1tfLCG08@">
+                </div>
+
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="reverseCheckbox">
+                        Reverse (negative effect)
+                    </label>
+                </div>
+
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="coloredCheckbox" checked>
+                        Colored output
+                    </label>
+                </div>
+            </div>
+
+            <button id="convertButton" class="convert-button" disabled>Convert to ASCII</button>
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-column">
+                <h3>Original Image</h3>
+                <canvas id="originalCanvas"></canvas>
+            </div>
+            <div class="output-column">
+                <h3>ASCII Art</h3>
+                <div class="output-controls">
+                    <button id="copyButton" disabled>Copy to Clipboard</button>
+                    <button id="downloadButton" disabled>Download as Text</button>
+                </div>
+                <pre id="asciiOutput"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="ascii-converter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
